@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import altoidsVideo from '../assets/altoids.mp4'
+import cerealVideo from '../assets/cereal.mp4'
 import keychainVideo from '../assets/keychain.mp4'
 import monsterVideo from '../assets/monster.mp4'
 import roboArmVideo from '../assets/roboarm.mp4'
@@ -13,8 +14,8 @@ const projects = [
     slug: 'prison-realm-eyes',
     image: publicAsset('prison-realm-eyes.svg'),
     video: monsterVideo,
+    videos: [monsterVideo, cerealVideo],
     title: 'Prison Realm Eyes',
-    subtitle: 'Animatronic Halloween Build',
     accent: '#a98bff',
     description: [
       <>
@@ -29,8 +30,36 @@ const projects = [
         The main challenge was mechanical. Every eye had its own range of motion, so I calibrated
         each servo’s low, center, and high positions individually. I also wrote the motion logic so
         only one servo per eye moves at a time, which prevents the linkages from jamming, while all
-        three eyes still move randomly at once. I’m now building a second version: five eyes in flat
-        pods mounted inside a cereal box.
+        three eyes still move randomly at once. I also built a second version: five eyes in flat pods
+        mounted inside a cereal box.
+      </>
+    ],
+    secondaryDescription: [
+      <>
+        <strong>Cereal Box Eyes</strong>
+        <br />
+        I finished this animatronic build featuring three 3D-printed eyeballs mounted on a Post
+        Consumer Brands cereal box. The goal? Make a box of cereal look like it&apos;s watching you.
+        And it worked, POST loved the project.
+        <br />
+        <br />
+        <strong>The technical breakdown:</strong>
+        <br />
+        • Design: Modeled the eyes in Fusion 360 and 3D printed them.
+        <br />
+        • Mechanism: Each eye pans and tilts on a LEGO universal joint, driven by two SG90 micro
+        servos linked with wire.
+        <br />
+        • Control: An ESP32 runs the show, controlling six servos via a PCA9685 16-channel PWM
+        driver.
+        <br />
+        • Power: Fully battery-powered with an on/off switch.
+        <br />
+        <br />
+        The biggest challenge was purely mechanical. Because every eye had a unique range of motion,
+        I had to calibrate the low, center, and high positions for each servo individually. I also
+        wrote logic so that only one servo per eye moves at a time (preventing the linkages from
+        jamming) while all eyes still glance around.
       </>
     ],
     technologies: 'ESP32, PCA9685, SG90 servos, Fusion 360, 3D printing, Arduino/C++'
@@ -80,13 +109,7 @@ const projects = [
     ],
     technologies: 'ESP32-C3, SH1106 OLED (I2C), Arduino/C++, soldering, 3D printing'
   },
-  {
-    slug: 'robo-cat',
-    image: publicAsset('robocat.svg'),
-    video: roboCatVideo,
-    title: 'RoboCat',
-    accent: '#7cc4ff'
-  },
+
   {
     slug: 'altoids-gameboy',
     image: publicAsset('altoids-gameboy.svg'),
@@ -137,34 +160,47 @@ export function ProjectDetails() {
     )
   }
 
+  const descriptionSections = [project.description, project.secondaryDescription].filter(Boolean)
+
   return (
     <article className="project-detail">
       <Link className="project-detail__back" to="/projects">
         <span aria-hidden="true">&larr;</span> All projects
       </Link>
-      <video
-        className="project-detail__video"
-        src={project.video}
-        controls
-        playsInline
-        preload="metadata"
-        aria-label={`${project.title} project video`}
-      />
+      <div className="project-detail__videos">
+        {(project.videos || [project.video]).map((video, index) => (
+          <video
+            key={video}
+            className="project-detail__video"
+            src={video}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={`${project.title} project video ${index + 1}`}
+          />
+        ))}
+      </div>
       <header className="project-detail__header">
         {project.subtitle && <p className="eyebrow">{project.subtitle}</p>}
         <h1>{project.title}</h1>
       </header>
       {(project.description || project.technologies) && (
-        <div className="project-detail__description">
-          {project.description?.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+        <>
+          <div className="project-detail__description-grid">
+            {descriptionSections.map((section, sectionIndex) => (
+              <section className="project-detail__description" key={sectionIndex}>
+                {section.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </section>
+            ))}
+          </div>
           {project.technologies && (
             <p className="project-detail__tech">
               <strong>Tech:</strong> {project.technologies}
             </p>
           )}
-        </div>
+        </>
       )}
     </article>
   )

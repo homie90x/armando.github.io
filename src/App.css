@@ -218,10 +218,18 @@
   text-decoration: underline;
 }
 
+.project-detail__videos {
+  display: grid;
+  width: min(100%, 28rem);
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+}
+
 .project-detail__video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
   border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 1rem;
   background: rgb(0 0 0 / 45%);
@@ -251,6 +259,12 @@
   backdrop-filter: blur(8px);
 }
 
+.project-detail__description-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
 .project-detail__description p {
   margin: 0;
   color: rgb(255 255 255 / 90%);
@@ -262,7 +276,7 @@
   margin-top: 1rem;
 }
 
-.project-detail__description .project-detail__tech {
+.project-detail__tech {
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid rgb(255 255 255 / 18%);
